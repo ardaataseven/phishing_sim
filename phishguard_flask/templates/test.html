@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Simulation Test | PhishGuard{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="mb-4">
+      <h1 class="h2">Phishing Simulation Test</h1>
+      <p class="text-muted">Classify each fictional email as phishing or legitimate. Submit all answers at the end.</p>
+    </div>
+    <form method="post" action="{{ url_for('test_submit') }}">
+      {% for question in questions %}
+        <div class="card email-card mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between gap-3">
+              <h2 class="h5">Scenario {{ loop.index }}</h2>
+              <span class="badge text-bg-secondary">Training example</span>
+            </div>
+            <dl class="row mb-3">
+              <dt class="col-sm-3">Sender</dt>
+              <dd class="col-sm-9">{{ question.sender_name }} &lt;{{ question.sender_email }}&gt;</dd>
+              <dt class="col-sm-3">Subject</dt>
+              <dd class="col-sm-9">{{ question.subject }}</dd>
+            </dl>
+            <div class="email-body mb-3">{{ question.body }}</div>
+            <div class="d-flex flex-column flex-sm-row gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}p" value="Phishing" required>
+                <label class="form-check-label" for="q{{ question.id }}p">Phishing</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}l" value="Legitimate" required>
+                <label class="form-check-label" for="q{{ question.id }}l">Legitimate</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      <div class="d-flex justify-content-end">
+        <button class="btn btn-primary btn-lg" type="submit">Submit Answers</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

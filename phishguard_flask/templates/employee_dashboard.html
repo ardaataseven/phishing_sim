@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Employee Dashboard | PhishGuard{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="h2">Welcome, {{ current_user.name }}</h1>
+        <p class="text-muted mb-0">Complete the phishing awareness test and review your training status.</p>
+      </div>
+      <a class="btn btn-primary align-self-md-start" href="{{ url_for('test_start') }}">Start Simulation Test</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body p-4">
+            <h2 class="h4">Latest result</h2>
+            {% if result %}
+              <div class="row g-3 mt-1">
+                <div class="col-sm-3"><div class="fw-bold fs-4">{{ result.correct_count }}/20</div><div class="text-muted">Correct</div></div>
+                <div class="col-sm-3"><div class="fw-bold fs-4">{{ result.score_percentage }}%</div><div class="text-muted">Score</div></div>
+                <div class="col-sm-3"><div class="fw-bold fs-4">{{ result.wrong_count }}</div><div class="text-muted">Wrong</div></div>
+                <div class="col-sm-3"><div class="fw-bold fs-4">{{ "Passed" if result.passed else "Failed" }}</div><div class="text-muted">Status</div></div>
+              </div>
+              <div class="mt-3">
+                <span class="badge {% if result.risk_level == 'Low Risk' %}badge-risk-low{% elif result.risk_level == 'Medium Risk' %}badge-risk-medium{% else %}badge-risk-high{% endif %}">{{ result.risk_level }}</span>
+                <a class="btn btn-outline-secondary btn-sm ms-2" href="{{ url_for('test_result', id=result.id) }}">View details</a>
+              </div>
+            {% else %}
+              <p class="text-muted mb-0">No completed test yet.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card h-100">
+          <div class="card-body p-4">
+            <h2 class="h4">Training status</h2>
+            {% if result and result.training_required %}
+              {% if training and training.completed %}
+                <p class="text-success fw-semibold">Training completed</p>
+                <p class="text-muted">Completed at {{ training.completed_at.strftime("%Y-%m-%d %H:%M") }} UTC.</p>
+              {% else %}
+                <p class="text-danger fw-semibold">Training required</p>
+                <a class="btn btn-warning" href="{{ url_for('training') }}">Open training</a>
+              {% endif %}
+            {% else %}
+              <p class="text-muted mb-0">Training is not currently required.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

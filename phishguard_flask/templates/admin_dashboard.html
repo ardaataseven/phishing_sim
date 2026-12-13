@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | PhishGuard{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="h2">Admin dashboard</h1>
+        <p class="text-muted mb-0">Company-wide simulation and training metrics.</p>
+      </div>
+      <a class="btn btn-outline-primary align-self-md-start" href="{{ url_for('admin_results') }}">View employee results</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-value">{{ metrics.total_employees }}</div><div class="text-muted">Total employees</div></div></div></div>
+      <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-value">{{ metrics.total_tests }}</div><div class="text-muted">Tests completed</div></div></div></div>
+      <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-value">{{ metrics.average_score }}%</div><div class="text-muted">Average score</div></div></div></div>
+      <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-value">{{ metrics.completion_rate }}%</div><div class="text-muted">Training completion</div></div></div></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="card"><div class="card-body"><h2 class="h5">Pass vs fail</h2><div class="chart-box"><canvas id="passFailChart"></canvas></div></div></div></div>
+      <div class="col-lg-4"><div class="card"><div class="card-body"><h2 class="h5">Risk distribution</h2><div class="chart-box"><canvas id="riskChart"></canvas></div></div></div></div>
+      <div class="col-lg-4"><div class="card"><div class="card-body"><h2 class="h5">Training completion</h2><div class="chart-box"><canvas id="trainingChart"></canvas></div></div></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const passFail = [{{ metrics.passed }}, {{ metrics.failed }}];
+  const risks = [{{ metrics.risk_counts["Low Risk"] }}, {{ metrics.risk_counts["Medium Risk"] }}, {{ metrics.risk_counts["High Risk"] }}];
+  const training = [{{ metrics.training_completed }}, Math.max({{ metrics.training_required }} - {{ metrics.training_completed }}, 0)];
+
+  new Chart(document.getElementById("passFailChart"), {
+    type: "doughnut",
+    data: { labels: ["Passed", "Failed"], datasets: [{ data: passFail, backgroundColor: ["#16734c", "#b42318"] }] },
+    options: { maintainAspectRatio: false }
+  });
+  new Chart(document.getElementById("riskChart"), {
+    type: "bar",
+    data: { labels: ["Low", "Medium", "High"], datasets: [{ label: "Employees", data: risks, backgroundColor: ["#3fb37f", "#f1c232", "#d04437"] }] },
+    options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+  new Chart(document.getElementById("trainingChart"), {
+    type: "pie",
+    data: { labels: ["Completed", "Required"], datasets: [{ data: training, backgroundColor: ["#1d5fd1", "#f1c232"] }] },
+    options: { maintainAspectRatio: false }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Test Result | PhishGuard{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="card mb-4">
+      <div class="card-body p-4">
+        <h1 class="h2">Simulation result</h1>
+        <div class="row g-3 mt-2">
+          <div class="col-md-3"><div class="stat-value">{{ result.correct_count }}/20</div><div class="text-muted">Correct answers</div></div>
+          <div class="col-md-3"><div class="stat-value">{{ result.wrong_count }}</div><div class="text-muted">Wrong answers</div></div>
+          <div class="col-md-3"><div class="stat-value">{{ result.score_percentage }}%</div><div class="text-muted">Score</div></div>
+          <div class="col-md-3"><div class="stat-value">{{ "Passed" if result.passed else "Failed" }}</div><div class="text-muted">Status</div></div>
+        </div>
+        <div class="mt-3">
+          <span class="badge {% if result.risk_level == 'Low Risk' %}badge-risk-low{% elif result.risk_level == 'Medium Risk' %}badge-risk-medium{% else %}badge-risk-high{% endif %}">{{ result.risk_level }}</span>
+          {% if result.training_required %}
+            <span class="badge text-bg-warning ms-2">Training required</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if wrong_answers %}
+      <h2 class="h4 mb-3">Review wrong answers</h2>
+      {% for answer in wrong_answers %}
+        <div class="card mb-3">
+          <div class="card-body p-4">
+            <h3 class="h5">{{ answer.question.subject }}</h3>
+            <p class="mb-1"><strong>Your answer:</strong> {{ answer.selected_answer }}</p>
+            <p class="mb-1"><strong>Correct answer:</strong> {{ answer.question.correct_answer }}</p>
+            <p class="text-muted mb-0">{{ answer.question.explanation }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="alert alert-success">Excellent work. You answered every scenario correctly.</div>
+    {% endif %}
+
+    <div class="d-flex gap-2 mt-4">
+      <a class="btn btn-outline-secondary" href="{{ url_for('employee_dashboard') }}">Back to dashboard</a>
+      {% if result.training_required %}
+        <a class="btn btn-warning" href="{{ url_for('training') }}">Open training</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

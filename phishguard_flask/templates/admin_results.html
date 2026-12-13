@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Employee Results | PhishGuard{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="h2 mb-3">Employee results</h1>
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Employee name</th>
+              <th>Email</th>
+              <th>Correct</th>
+              <th>Wrong</th>
+              <th>Score %</th>
+              <th>Risk level</th>
+              <th>Status</th>
+              <th>Training required</th>
+              <th>Training completed</th>
+              <th>Test date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              {% set result = row.result %}
+              {% set training = row.training %}
+              <tr>
+                <td>{{ row.employee.name }}</td>
+                <td>{{ row.employee.email }}</td>
+                {% if result %}
+                  <td>{{ result.correct_count }}</td>
+                  <td>{{ result.wrong_count }}</td>
+                  <td>{{ result.score_percentage }}</td>
+                  <td>{{ result.risk_level }}</td>
+                  <td>{{ "Passed" if result.passed else "Failed" }}</td>
+                  <td>{{ "Yes" if result.training_required else "No" }}</td>
+                  <td>{{ "Yes" if training and training.completed else "No" }}</td>
+                  <td>{{ result.created_at.strftime("%Y-%m-%d %H:%M") }} UTC</td>
+                {% else %}
+                  <td colspan="8" class="text-muted">No test completed</td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

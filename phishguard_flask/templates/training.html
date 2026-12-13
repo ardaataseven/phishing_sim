@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Training | PhishGuard{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="h2 mb-3">Phishing awareness training</h1>
+    <p class="text-muted">Review these core concepts, then mark the training as completed.</p>
+
+    <div class="row g-3">
+      {% set blocks = [
+        ("What phishing is", "Phishing is a social engineering attack that uses deceptive messages to trick people into unsafe actions such as revealing credentials, opening malware, or approving fake payments."),
+        ("Suspicious sender addresses", "Attackers often use misspelled domains, free email accounts, or look-alike addresses. Compare the display name and the actual sender address."),
+        ("Urgent language", "Messages that demand immediate action, secrecy, or fear-based decisions should be paused and verified through a trusted channel."),
+        ("Fake links", "Hover over links before clicking. Be cautious with shortened URLs, unfamiliar domains, and links that imitate known services."),
+        ("Attachments", "Unexpected executable, compressed, or macro-enabled files can be dangerous. Verify attachments before opening them."),
+        ("Credential stealing attempts", "No legitimate IT, HR, bank, or support team should ask you to reply with passwords or enter them on an unknown website."),
+        ("Reporting", "Use the company-approved report button or contact the security team with the suspicious email attached or forwarded according to policy.")
+      ] %}
+      {% for title, body in blocks %}
+        <div class="col-md-6">
+          <div class="training-block h-100">
+            <h2 class="h5">{{ title }}</h2>
+            <p class="mb-0 text-muted">{{ body }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <form method="post" action="{{ url_for('training_complete') }}" class="mt-4">
+      <button class="btn btn-success btn-lg" type="submit">Mark training as completed</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

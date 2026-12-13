@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}PhishGuard Training Simulator{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="col-lg-7">
+      <h1 class="display-4 fw-bold">PhishGuard Training Simulator</h1>
+      <p class="lead mt-3">An ethical corporate phishing awareness platform for internal education, risk evaluation, and employee training.</p>
+      <div class="d-flex gap-2 mt-4">
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Create Account</a>
+        <a href="{{ url_for('login') }}" class="btn btn-light btn-lg">Login</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section bg-white">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h2 class="h5">Ethical by design</h2>
+        <p class="text-muted mb-0">No real phishing delivery, credential capture, payment data, or sensitive personal data collection.</p>
+      </div>
+      <div class="col-md-4">
+        <h2 class="h5">20-question simulation</h2>
+        <p class="text-muted mb-0">Employees classify fictional emails as phishing or legitimate and receive targeted explanations.</p>
+      </div>
+      <div class="col-md-4">
+        <h2 class="h5">Manager insight</h2>
+        <p class="text-muted mb-0">Admins see aggregate pass/fail, risk distribution, training completion, and employee results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

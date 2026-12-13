@@ -1,0 +1,95 @@
+:root {
+  --pg-ink: #18212f;
+  --pg-muted: #607086;
+  --pg-line: #d9e0ea;
+  --pg-soft: #f4f7fb;
+  --pg-blue: #1d5fd1;
+  --pg-green: #16734c;
+  --pg-red: #b42318;
+}
+
+body {
+  color: var(--pg-ink);
+  background: #f6f8fb;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--pg-line);
+}
+
+.hero {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(9, 24, 46, 0.86), rgba(9, 24, 46, 0.42)),
+    url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.card {
+  border: 1px solid var(--pg-line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(24, 33, 47, 0.06);
+}
+
+.stat-card {
+  min-height: 118px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 750;
+}
+
+.muted {
+  color: var(--pg-muted);
+}
+
+.email-card {
+  background: #fff;
+}
+
+.email-body {
+  white-space: pre-line;
+  background: var(--pg-soft);
+  border: 1px solid var(--pg-line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.badge-risk-low {
+  background: #d7f4e7;
+  color: #0f5132;
+}
+
+.badge-risk-medium {
+  background: #fff3cd;
+  color: #664d03;
+}
+
+.badge-risk-high {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.training-block {
+  border-left: 4px solid var(--pg-blue);
+  background: #fff;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+}
+
+.table {
+  vertical-align: middle;
+}
+
+.chart-box {
+  height: 280px;
+}
